@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Verification</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="fake-cursor"></div>
+
+  <!-- LEVEL 1 -->
+  <div id="lvl1" class="card">
+    <h2>Step 1 of 15</h2>
+    <p>Please press the <strong>Green</strong> button to proceed.</p>
+    <button class="green" onclick="fail()">Continue</button>
+    <button class="red" onclick="nextLevel(2)">Do Not Press</button>
+  </div>
+
+  <!-- LEVEL 2 -->
+  <div id="lvl2" class="card hidden">
+    <h2>Step 2 of 15</h2>
+    <p>Gravity malfunction detected. Click <strong>Stabilize</strong>.</p>
+    <button id="grav-btn" class="green">Stabilize</button>
+  </div>
+
+  <!-- LEVEL 3 -->
+  <div id="lvl3" class="card hidden">
+    <h2>Step 3 of 15</h2>
+    <p>The room is too wide to lock the door. Make this window <strong>smaller</strong>.</p>
+    <p id="width-readout" class="hint"></p>
+  </div>
+
+  <!-- LEVEL 4 -->
+  <div id="lvl4" class="card hidden">
+    <h2>Step 4 of 15</h2>
+    <p>Type <strong>trustno1</strong> to verify your keyboard.</p>
+    <input type="text" id="dodge-input" placeholder="Click here to type...">
+  </div>
+
+  <!-- LEVEL 5 -->
+  <div id="lvl5" class="card hidden">
+    <h2>Step 5 of 15</h2>
+    <p><strong>DO NOT LEAVE THIS TAB.</strong></p>
+    <p>Verifying focus: 99%</p>
+    <p class="hint">System stuck. Eye contact is preventing completion.</p>
+  </div>
+
+  <!-- LEVEL 6 -->
+  <div id="lvl6" class="card hidden">
+    <h2>Step 6 of 15</h2>
+    <p>Enter the secret override code.</p>
+    <input type="text" id="console-input" placeholder="Where do developers look?">
+    <button class="green" onclick="checkConsoleCode()">Submit</button>
+  </div>
+
+  <!-- LEVEL 7 -->
+  <div id="lvl7" class="card hidden">
+    <h2>Step 7 of 15</h2>
+    <p>Copy and paste this code below: <strong id="copy-target">VERIFY-77</strong></p>
+    <input type="text" id="paste-input" placeholder="Paste code here...">
+    <button class="green" onclick="checkPasteCode()">Verify</button>
+  </div>
+
+  <!-- LEVEL 8 -->
+  <div id="lvl8" class="card hidden">
+    <h2>Step 8 of 15</h2>
+    <p>Enter the 4-digit security PIN.</p>
+    <p class="hint">Hint: Look all the way up, outside the webpage.</p>
+    <input type="text" id="title-input" placeholder="4-digit PIN">
+    <button class="green" onclick="checkTitleCode()">Unlock</button>
+  </div>
+
+  <!-- LEVEL 9 -->
+  <div id="lvl9" class="card hidden">
+    <h2>Step 9 of 15</h2>
+    <p>Left-click module corrupted. Use the <strong>other</strong> click.</p>
+    <button id="right-click-btn" class="green">Proceed</button>
+  </div>
+
+  <!-- LEVEL 10 (JUMPSCARE TRIGGER) -->
+  <div id="lvl10" class="card hidden">
+    <h2>Step 10 of 15</h2>
+    <p>Checkpoint reached! Click below to save your progress.</p>
+    <button class="green" onclick="triggerHackedJumpscare()">Save Progress</button>
+  </div>
+
+  <!-- LEVEL 11 (PATIENCE TEST) -->
+  <div id="lvl11" class="card hidden">
+    <h2>Step 11 of 15</h2>
+    <p>Security cooldown active. Do <strong>NOT</strong> touch anything.</p>
+    <button class="red" onclick="alert('I literally said do NOT touch anything.'); nextLevel(11);">Click Immediately!</button>
+    <p id="patience-status" class="hint">Wait 6 seconds...</p>
+  </div>
+
+  <!-- LEVEL 12 (INVISIBLE BUTTON) -->
+  <div id="lvl12" class="card hidden" style="height: 220px;">
+    <h2>Step 12 of 15</h2>
+    <p>The exit button turned invisible. Sweep your cursor to find it.</p>
+    <div id="invis-btn" onclick="nextLevel(13)" style="width: 45px; height: 45px; position: absolute; bottom: 20px; right: 25px; cursor: pointer;"></div>
+  </div>
+
+  <!-- LEVEL 13 (ZOOM OUT PUZZLE) -->
+  <div id="lvl13" class="card hidden">
+    <h2>Step 13 of 15</h2>
+    <p>UI scale corrupted. Zoom out your browser (<strong>Ctrl + Minus</strong>) to unlock.</p>
+    <p id="zoom-readout" class="hint"></p>
+  </div>
+
+  <!-- LEVEL 14 (BSOD TRIGGER) -->
+  <div id="lvl14" class="card hidden">
+    <h2>Step 14 of 15</h2>
+    <p>Almost done! Click below to load the final screen.</p>
+    <button class="green" onclick="triggerBSOD()">Load Final Level</button>
+  </div>
+
+  <!-- LEVEL 15 (TOUCH GRASS + DRINK WATER + JOB APPLICATION) -->
+  <div id="lvl15" class="card hidden" style="width: 400px;">
+    <h2>Step 15 of 15: Final Reality Check</h2>
+    <div class="reminder-box">
+      🌱 <strong>Reminder:</strong> Step outside and <strong>touch some grass</strong>.<br>
+      💧 <strong>Hydration Check:</strong> Go <strong>drink a glass of water</strong> right now.
+    </div>
+    <p style="font-size: 0.9rem; margin-bottom: 6px;">Before you leave, fill out this mandatory <strong>Job Application</strong>:</p>
+    <div class="job-form">
+      <label>Full Legal Name</label>
+      <input type="text" id="job-name" placeholder="e.g. Chronically Online Gamer">
+      
+      <label>Desired Position</label>
+      <select id="job-role">
+        <option value="">-- Select a real job --</option>
+        <option value="grass">Professional Grass Toucher</option>
+        <option value="water">Full-Time Water Drinker</option>
+        <option value="fries">Put The Fries In The Bag Specialist</option>
+      </select>
+
+      <label>Why should we hire you?</label>
+      <input type="text" id="job-reason" placeholder="I beat a cursed browser game...">
+
+      <button class="green" style="width: 100%; margin: 8px 0 0 0;" onclick="submitJobApp()">Submit Application</button>
+    </div>
+  </div>
+
+  <!-- FAKE HACKED JUMPSCARE OVERLAY (LVL 10) -->
+  <div id="hacked-screen" class="hidden">
+    <h1>⚠️ CRITICAL SYSTEM BREACH ⚠️</h1>
+    <div id="hack-log"></div>
+  </div>
+
+  <!-- FAKE BSOD OVERLAY (LVL 14) -->
+  <div id="bsod-screen" class="hidden">
+    <div class="bsod-sad">:(</div>
+    <div class="bsod-text">
+      Your PC ran into a problem and needs to restart. We're just collecting some error info, and then we'll restart for you.
+    </div>
+    <div class="bsod-text" id="bsod-percent">0% complete</div>
+    <div class="bsod-small">
+      Stop code: DECEPTIVE_UI_OVERLOAD<br>
+      What failed: user_brain_cells.sys
+    </div>
+  </div>
+
+  <!-- REAL WIN SCREEN -->
+  <div id="win" class="card hidden">
+    <h2>Application Received.</h2>
+    <p>Congrats, you survived all 15 cursed levels. Now close this tab, drink water, and go outside.</p>
+    <button class="green" onclick="location.reload()">Play Again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
